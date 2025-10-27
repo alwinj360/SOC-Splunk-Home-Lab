@@ -198,10 +198,11 @@ If I expand this project, next steps would include:
 ![Dashboard Part 2](screenshots/dashboard-2.png)
 ![Dashboard Part 3](screenshots/dashboard-3.png)
 
-### Detection Rules
+### Detection Rule Configuration
 ![Alert Configuration](screenshots/alert-config-example.png)
 
 ### SPL Query Example
+**Show a table of: time, Eventcode, Account_Name for all security events (limit to 50)**
 ![SPL Query](screenshots/spl-query-example.png)
 
 *Additional screenshots in [screenshots/](screenshots/) directory*
