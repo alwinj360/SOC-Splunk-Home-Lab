@@ -1,0 +1,23 @@
+**1. Find all events in the last 30 minutes.**
+index=main earliest=-30m
+
+**2. Count how many times each Event Code appeard today**
+index=main earliest=@d | stats count by EventCode
+
+**3. List the top 10 most common account names in security logs**
+index=main sourcetype=WinEventLog:Security | top 10 Account_Name
+
+**4. Create a timechart of all events over the last hour (span=5 minutes)**
+index=main earliest=-1h | timechart span=5m count
+
+**5. Find all PowerShell-related events**
+index=main "PowerShell"
+
+**6. Count failed logins by Account_Name, show only accounts with more than 2 failures.**
+index=main EventCode=4625 | stats count by Account_Name | where count > 2
+
+**7. Show a table of: time, Eventcode, Account_Name for all security events (limit to 50)**
+index=main sourcetype=WinEventLog:Security | table _time, EventCode, Account_Name | head 50
+
+**8. Find process creation events (4688) for "powershell.exe"**
+index=main EventCode=4688 New_Process_Name="*powershell.exe"
